@@ -1,0 +1,43 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ثقة | قيّم بصدق</title>
+<style>
+:root{--bg:#f4f8f7;--card:#fff;--ink:#12302a;--brand:#0f6b5c;--gold:#e9a514}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.8 Tahoma,"Segoe UI",sans-serif}
+header{background:var(--brand);color:#fff;padding:48px 20px}
+div.w{max-width:640px;margin:auto}h1{font-size:2.6rem;margin:0;line-height:1.4}
+section{padding:28px 20px}.card{background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:16px;margin:12px 0}
+.big{font-size:2rem;font-weight:bold;color:var(--brand)}
+button{font:inherit;padding:10px 20px;border:2px solid var(--brand);border-radius:8px;background:#fff;color:var(--brand);cursor:pointer;margin:4px 0 4px 8px}
+button:hover,button:focus-visible{background:var(--gold);color:var(--ink)}button:disabled{opacity:.5;cursor:default}
+</style></head><body>
+<header><div class="w"><h1>ثقة: اعرف المحل قبل ما تدخله</h1><p>امسح رمز QR في المحل، وقيّمه بأقل من دقيقة.</p></div></header>
+<section><div class="w">
+<h2>كيف تعمل الفكرة؟</h2>
+<ol><li>تمسح الرمز وتختار: سيئ، وسط، ممتاز أو أسطوري.</li><li>التقييم السيئ يمنح صاحب المحل 24 ساعة لحل المشكلة.</li><li>إذا وافقت أنها انحلّت يُحذف، وإلا يظهر للجميع.</li></ol>
+<p>القراءة بدون تسجيل، والكتابة باسمك ورقم هاتفك فقط.</p>
+<h2>أي شكل تفضّل؟</h2>
+<div class="card"><b>مطعم المثال</b><div class="big">8 من 10</div><button data-q="style" data-a="numbers">أفضّل الأرقام</button></div>
+<div class="card"><b>مطعم المثال</b><div class="big">ممتاز</div><p>#نظيف #تعامل_لطيف #غالي_شوي</p><button data-q="style" data-a="tags">أفضّل الوسوم</button></div>
+<div class="card"><button data-q="style" data-a="both">أفضّل الاثنين معاً</button></div>
+<h2>هل تعجبك الفكرة؟</h2>
+<button data-q="idea" data-a="yes">أوافق</button><button data-q="idea" data-a="no">لا أوافق</button>
+<p id="msg" role="status"></p>
+</div></section>
+<script>
+const msg=document.getElementById('msg');
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lock(q){document.querySelectorAll(`[data-q="${q}"]`).forEach(b=>b.disabled=true)}
+['style','idea'].forEach(q=>{if(get(q))lock(q)});
+document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{
+  const {q,a}=b.dataset;lock(q);
+  try{
+    const r=await fetch('/vote',{method:'POST',body:q+':'+a});
+    if(!r.ok)throw 0;
+    try{localStorage.setItem(q,a)}catch(e){}
+    msg.textContent='شكراً، تم تسجيل رأيك.';
+  }catch(e){
+    document.querySelectorAll(`[data-q="${q}"]`).forEach(x=>x.disabled=false);
+    msg.textContent='لم يتم تسجيل رأيك. تحقق من الاتصال وحاول مرة أخرى.';
+  }
+  msg.scrollIntoView({block:'nearest'});
+});
+</script></body></html>
