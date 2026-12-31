@@ -21,10 +21,15 @@ Current repo state: a single-page validation poll (`index.html` + `server.js`, v
 | `memory-bank/` | Project brief, product context, architecture, tech context, active context, progress |
 | `README.md` | English project README with links to translations, PRD and memory bank |
 | `LICENSE` | GNU Affero General Public License v3.0 |
+| `.github/workflows/` | GitHub Actions: gitleaks, CodeQL, labeler, release drafter, opencode bot |
+| `.github/dependabot.yml` | Weekly GitHub Actions dependency updates (npm entry added after scaffold) |
+| `SECURITY.md`, `CODE_OF_CONDUCT.md` | Security reporting policy and community code of conduct |
 
 ## Commands
 - Run landing server: `node server.js` → http://localhost:3000
 - There are currently **no** `package.json`, tests, linter, typechecker, build, or Docker files. If you add tooling, document the exact commands here and in `memory-bank/techContext.md`.
+- CI (GitHub Actions, Phase A): `gitleaks` (full history secret scan), `CodeQL` (javascript-typescript, `build-mode: none`), `Labeler`, `Release Drafter`, `opencode` bot. Each runs on push/PR to `master` unless noted. The opencode bot needs the `OPENCODE_API_KEY` repository secret.
+- Phase B CI additions (after scaffold): lint + typecheck + test + build workflow, Dependabot npm, Husky hooks, Docker/CD deploy pipeline. Do not add these before the app scaffold exists.
 
 ## Working rules
 1. Read `Docs/PRD-thika.md` and `memory-bank/activeContext.md` before changing behavior.

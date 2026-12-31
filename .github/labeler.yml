@@ -1,0 +1,11 @@
+documentation:
+  - changed-files:
+      - any-glob-to-any-file: ['*.md', 'Docs/**', 'memory-bank/**']
+
+ci:
+  - changed-files:
+      - any-glob-to-any-file: ['.github/**']
+
+landing:
+  - changed-files:
+      - any-glob-to-any-file: ['index.html', 'server.js']

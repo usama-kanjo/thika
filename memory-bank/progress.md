@@ -5,6 +5,7 @@
 - Validation landing: `index.html` (Arabic RTL, style + idea poll) and `server.js` (`POST /vote`, `votes.json`).
 - Documentation baseline: `AGENTS.md`, `memory-bank/` (6 files).
 - `README.md` (English) with linked Arabic (`Docs/README.ar.md`) and Turkish (`Docs/README.tr.md`) versions; `LICENSE` (AGPL-3.0).
+- CI Phase A: gitleaks, CodeQL, labeler, release drafter, opencode bot workflows; Dependabot (`github-actions`); issue templates; `SECURITY.md`; `CODE_OF_CONDUCT.md`.
 
 ## Roadmap (PRD §11) and completion criteria
 | # | Task | Done when | Status |

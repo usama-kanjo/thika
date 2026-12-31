@@ -8,7 +8,15 @@
 ## Recent changes
 - Added `AGENTS.md` and `memory-bank/` (projectbrief, productContext, systemPatterns, techContext, activeContext, progress).
 - Added `README.md` (English), `Docs/README.ar.md`, `Docs/README.tr.md`, and `LICENSE` (AGPL-3.0).
+- CI Phase A added from authInMern patterns: gitleaks, CodeQL, labeler, release drafter, opencode bot workflows; Dependabot (github-actions); issue templates; `SECURITY.md`; `CODE_OF_CONDUCT.md`.
 - `index.html`, `server.js`, and `Docs/PRD-thika.md` left unchanged.
+
+## CI/CD decisions
+- Source of pattern: `/home/usama/Project/authInMern` (its CI is lint + gitleaks + labeler + release drafter + opencode + Dependabot + Husky; it has no automated CD).
+- Phase A (no app code needed) applied now; Phase B deferred until the Next.js/Express/Postgres scaffold exists.
+- Extras chosen beyond authInMern: test + typecheck + build steps in CI and CodeQL (CodeQL added now; test/typecheck/build in Phase B).
+- Not selected: Trivy, preview deployments, staging, Lighthouse CI, Renovate, scheduled backup job (backup still required by PRD and planned under Phase B CD).
+- Repo is public; branch is `master`.
 
 ## Decisions
 - Memory bank lives at repo root in `memory-bank/`.
