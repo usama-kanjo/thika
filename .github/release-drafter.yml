@@ -3,58 +3,46 @@ tag-template: 'v$RESOLVED_VERSION'
 
 categories:
   - title: '✨ New Features'
-    labels:
-      - 'feature'
-      - 'enhancement'
+    semver-increment: minor
+    when:
+      labels:
+        - 'feature'
+        - 'enhancement'
   - title: '🐛 Bug Fixes'
-    labels:
-      - 'fix'
-      - 'bug'
-      - 'bugfix'
+    when:
+      labels:
+        - 'fix'
+        - 'bug'
+        - 'bugfix'
   - title: '🔒 Security'
-    labels:
-      - 'security'
+    when:
+      label: 'security'
   - title: '⚡ Performance'
-    labels:
-      - 'performance'
+    when:
+      label: 'performance'
   - title: '📚 Documentation'
-    labels:
-      - 'documentation'
-      - 'docs'
+    when:
+      labels:
+        - 'documentation'
+        - 'docs'
   - title: '🔧 Maintenance'
-    labels:
-      - 'chore'
-      - 'refactor'
-      - 'deps'
-      - 'dependencies'
+    when:
+      labels:
+        - 'chore'
+        - 'refactor'
+        - 'deps'
+        - 'dependencies'
+  - type: 'version-resolver'
+    semver-increment: 'major'
+    when:
+      labels:
+        - 'major'
+        - 'breaking'
+  - type: 'version-resolver'
+    semver-increment: 'patch'
 
-change-template: '- $TITLE by @$AUTHOR in #$NUMBER'
-
-version-resolver:
-  major:
-    labels:
-      - 'major'
-      - 'breaking'
-  minor:
-    labels:
-      - 'minor'
-      - 'feature'
-      - 'enhancement'
-  patch:
-    labels:
-      - 'patch'
-      - 'fix'
-      - 'bug'
-      - 'bugfix'
-      - 'chore'
-      - 'docs'
-      - 'documentation'
-      - 'security'
-      - 'performance'
-      - 'deps'
-      - 'dependencies'
-      - 'refactor'
-  default: patch
+change-template: '- $CHANGE_TITLE by @$CHANGE_AUTHOR in $CHANGE_REFERENCE'
+change-title-escapes: '\<*_&'
 
 template: |
   ## What's Changed
