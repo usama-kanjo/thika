@@ -17,7 +17,10 @@ Current repo state: a single-page validation poll (`index.html` + `server.js`, v
 | `server.js` | Zero-dependency Node HTTP server: serves `index.html` on `/`, accepts `POST /vote`, persists to `votes.json` |
 | `votes.json` | Runtime vote store created by `server.js` — never commit it |
 | `Docs/PRD-thika.md` | Product requirements document |
+| `Docs/README.ar.md`, `Docs/README.tr.md` | Arabic and Turkish README translations |
 | `memory-bank/` | Project brief, product context, architecture, tech context, active context, progress |
+| `README.md` | English project README with links to translations, PRD and memory bank |
+| `LICENSE` | GNU Affero General Public License v3.0 |
 
 ## Commands
 - Run landing server: `node server.js` → http://localhost:3000

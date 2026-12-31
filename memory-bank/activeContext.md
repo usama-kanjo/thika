@@ -7,11 +7,13 @@
 
 ## Recent changes
 - Added `AGENTS.md` and `memory-bank/` (projectbrief, productContext, systemPatterns, techContext, activeContext, progress).
+- Added `README.md` (English), `Docs/README.ar.md`, `Docs/README.tr.md`, and `LICENSE` (AGPL-3.0).
 - `index.html`, `server.js`, and `Docs/PRD-thika.md` left unchanged.
 
 ## Decisions
 - Memory bank lives at repo root in `memory-bank/`.
-- Documentation language: English.
+- Documentation language: English; READMEs also provided in Arabic and Turkish under `Docs/`.
+- License: GNU Affero General Public License v3.0.
 - Keep the validation landing as-is; treat it as a throwaway artifact.
 - This session is documentation only; stack scaffold comes later.
 
